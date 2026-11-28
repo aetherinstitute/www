@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<article class="page-section">
+  <div class="container narrow">
+    <div class="breadcrumb">
+      <a href="{{ '/projects/' | relative_url }}">&larr; All Projects</a>
+      <span class="badge">{{ page.domain }}</span>
+    </div>
+
+    <header class="article-header">
+      <div class="meta-row">
+        <span class="mono status-pill status-{{ page.status | downcase }}">{{ page.status }}</span>
+        <span class="mono">License: {{ page.license | default: "Apache-2.0" }}</span>
+        {% if page.version %}<span class="mono">v{{ page.version }}</span>{% endif %}
+      </div>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.summary }}</p>
+
+      <div class="action-bar">
+        {% if page.repo_url %}
+        <a href="{{ page.repo_url }}" class="btn btn-primary" target="_blank" rel="noopener">View Repository on GitHub</a>
+        {% endif %}
+        {% if page.spec_url %}
+        <a href="{{ page.spec_url }}" class="btn btn-secondary">Read Specification</a>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if page.stack %}
+    <div class="tech-strip">
+      <span class="mono label">STACK //</span>
+      {% for item in page.stack %}
+      <span class="tag">{{ item }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+</article>

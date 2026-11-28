@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="page-section">
+  <div class="container narrow">
+    <div class="breadcrumb">
+      <a href="{{ '/publications/' | relative_url }}">&larr; Publications &amp; Specs</a>
+      <span class="badge">{{ page.doc_type }}</span>
+    </div>
+
+    <header class="article-header">
+      <div class="meta-row">
+        <span class="mono">{{ page.date | date: "%Y-%m-%d" }}</span>
+        {% if page.identifier %}<span class="mono">{{ page.identifier }}</span>{% endif %}
+        {% if page.doi %}<span class="mono">DOI: {{ page.doi }}</span>{% endif %}
+      </div>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.abstract }}</p>
+    </header>
+
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+</article>

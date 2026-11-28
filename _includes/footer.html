@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="AetherInstitute Emblem" width="28" height="28">
+        <span class="brand-name">Aether<span>Institute</span></span>
+      </div>
+      <p>{{ site.tagline }}</p>
+      <p class="footer-meta">Open-Source Research Collective &middot; Apache-2.0 &amp; MIT Licensed</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Exploration</h4>
+      <ul>
+        <li><a href="{{ '/projects/' | relative_url }}">Open-Source Projects</a></li>
+        <li><a href="{{ '/research/' | relative_url }}">Research Pillars</a></li>
+        <li><a href="{{ '/publications/' | relative_url }}">Technical Specs &amp; Papers</a></li>
+        <li><a href="{{ '/about/' | relative_url }}">Governance &amp; Charter</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Repositories</h4>
+      <ul>
+        <li><a href="https://github.com/AetherInstitute/lattice" target="_blank" rel="noopener">lattice</a></li>
+        <li><a href="https://github.com/AetherInstitute/nexora" target="_blank" rel="noopener">nexora</a></li>
+        <li><a href="https://github.com/AetherInstitute/optimization-kernels" target="_blank" rel="noopener">optimization-kernels</a></li>
+        <li><a href="https://github.com/AetherInstitute" target="_blank" rel="noopener">All Repositories &rarr;</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; {{ 'now' | date: "%Y" }} AetherInstitute. All code and specifications released under open licenses.</span>
+    <span class="mono">SYS.STATUS: OPERATIONAL</span>
+  </div>
+</footer>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>

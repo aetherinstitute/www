@@ -1,0 +1,143 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <div class="container">
+    <div class="hero-kicker mono">OPEN RESEARCH COLLECTIVE // AI &middot; AUTONOMY &middot; SYSTEMS</div>
+    <h1>Research-driven open-source projects exploring AI, autonomy, and digital systems.</h1>
+    <p class="hero-sub">
+      AetherInstitute develops open architectures, formal specifications, and deterministic software primitives for intelligent agents, cyber-physical autonomy, and verifiable distributed infrastructure.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary">Explore Projects</a>
+      <a href="{{ '/research/' | relative_url }}" class="btn btn-secondary">Research Agenda</a>
+      <a href="{{ site.github_url }}" class="btn btn-ghost" target="_blank" rel="noopener">GitHub Organization &rarr;</a>
+    </div>
+
+    <div class="metrics-bar">
+      <div class="metric">
+        <span class="metric-val mono">03</span>
+        <span class="metric-label">Core Research Pillars</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val mono">100%</span>
+        <span class="metric-label">Open-Source &amp; Reproducible</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val mono">SPEC-FIRST</span>
+        <span class="metric-label">Formal Grammar &amp; Telemetry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow mono">01 // RESEARCH PILLARS</span>
+        <h2>Core Domains of Inquiry</h2>
+      </div>
+      <a href="{{ '/research/' | relative_url }}" class="link-arrow">Full Research Charter &rarr;</a>
+    </div>
+
+    <div class="grid-3">
+      <div class="card pillar-card">
+        <div class="pillar-num mono">PILLAR I</div>
+        <h3>Artificial Intelligence &amp; Execution</h3>
+        <p>Low-overhead inference runtimes, deterministic model routing, and high-throughput execution kernels engineered for reproducible evaluation.</p>
+        <ul class="card-list">
+          <li>Quantized &amp; sparse operator kernels</li>
+          <li>Deterministic multi-agent orchestration</li>
+          <li>Provenance-tracked model pipelines</li>
+        </ul>
+      </div>
+
+      <div class="card pillar-card">
+        <div class="pillar-num mono">PILLAR II</div>
+        <h3>Autonomous &amp; Cyber-Physical Systems</h3>
+        <p>Safety-critical telemetry normalization, state estimation, and real-time control abstractions for unmanned aerial and robotic platforms.</p>
+        <ul class="card-list">
+          <li>Multi-rate sensor &amp; flight log schemas</li>
+          <li>Bounded-latency decision loops</li>
+          <li>Simulation-to-hardware verification</li>
+        </ul>
+      </div>
+
+      <div class="card pillar-card">
+        <div class="pillar-num mono">PILLAR III</div>
+        <h3>Resilient Digital Systems</h3>
+        <p>Formal configuration languages, verifiable state machines, and decentralized coordination protocols built for auditability and longevity.</p>
+        <ul class="card-list">
+          <li>EBNF-specified configuration formats</li>
+          <li>Cryptographic artifact provenance</li>
+          <li>Zero-trust distributed state sync</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow mono">02 // ACTIVE REPOSITORIES</span>
+        <h2>Featured Open-Source Projects</h2>
+      </div>
+      <a href="{{ '/projects/' | relative_url }}" class="link-arrow">View All Projects &rarr;</a>
+    </div>
+
+    <div class="grid-3">
+      {% for project in site.projects limit:3 %}
+      <article class="card project-card">
+        <div class="card-top">
+          <span class="badge">{{ project.domain }}</span>
+          <span class="mono status-text">{{ project.status }}</span>
+        </div>
+        <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <p>{{ project.summary }}</p>
+        <div class="card-tags">
+          {% for tag in project.stack limit:3 %}
+          <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <div class="card-footer">
+          <a href="{{ project.url | relative_url }}" class="link-arrow">Architecture &amp; Docs &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow mono">03 // SPECIFICATIONS &amp; NOTES</span>
+        <h2>Recent Technical Publications</h2>
+      </div>
+      <a href="{{ '/publications/' | relative_url }}" class="link-arrow">All Publications &rarr;</a>
+    </div>
+
+    <div class="pub-list">
+      {% for pub in site.publications reversed %}
+      <article class="pub-row">
+        <div class="pub-meta mono">
+          <span>{{ pub.date | date: "%Y-%m-%d" }}</span>
+          <span class="badge">{{ pub.doc_type }}</span>
+        </div>
+        <div class="pub-body">
+          <h3><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+          <p>{{ pub.abstract }}</p>
+        </div>
+        <div class="pub-action">
+          <a href="{{ pub.url | relative_url }}" class="btn btn-secondary btn-sm">Read &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

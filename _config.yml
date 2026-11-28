@@ -1,0 +1,51 @@
+title: AetherInstitute
+tagline: Research-driven open-source projects exploring AI, autonomy, and digital systems.
+description: >-
+  AetherInstitute is an independent open-source research collective building
+  foundational software, formal specifications, and empirical tools across
+  artificial intelligence, autonomous systems, and resilient digital infrastructure.
+url: "https://aetherinstitute.org"
+baseurl: ""
+github_org: "AetherInstitute"
+github_url: "https://github.com/AetherInstitute"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:collection/:name/
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  publications:
+    output: true
+    permalink: /publications/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+  - scope:
+      path: ""
+      type: "publications"
+    values:
+      layout: "publication"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor

@@ -1,0 +1,33 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+---
+<section class="page-section">
+  <div class="container narrow">
+    <div class="page-header">
+      <span class="eyebrow mono">TECHNICAL ARCHIVE</span>
+      <h1>Specifications, Working Papers &amp; Notes</h1>
+      <p class="lead">Architectural RFCs, formal grammars, and empirical benchmarks published openly for community peer review and implementation.</p>
+    </div>
+
+    <div class="pub-list">
+      {% for pub in site.publications reversed %}
+      <article class="pub-row">
+        <div class="pub-meta mono">
+          <span>{{ pub.date | date: "%Y-%m-%d" }}</span>
+          <span class="badge">{{ pub.doc_type }}</span>
+          {% if pub.identifier %}<span>{{ pub.identifier }}</span>{% endif %}
+        </div>
+        <div class="pub-body">
+          <h3><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+          <p>{{ pub.abstract }}</p>
+        </div>
+        <div class="pub-action">
+          <a href="{{ pub.url | relative_url }}" class="btn btn-secondary btn-sm">Read &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

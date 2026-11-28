@@ -1,0 +1,45 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow mono">OPEN-SOURCE ECOSYSTEM</span>
+      <h1>Software &amp; Systems Projects</h1>
+      <p class="lead">Production-grade libraries, execution engines, and protocol implementations developed under AetherInstitute.</p>
+    </div>
+
+    <div class="filter-bar" id="project-filters">
+      <button class="filter-btn active" data-filter="all">All Domains</button>
+      <button class="filter-btn" data-filter="AI Systems">AI Systems</button>
+      <button class="filter-btn" data-filter="Autonomy">Autonomy</button>
+      <button class="filter-btn" data-filter="Digital Systems">Digital Systems</button>
+    </div>
+
+    <div class="grid-3" id="projects-grid">
+      {% for project in site.projects %}
+      <article class="card project-card" data-domain="{{ project.domain }}">
+        <div class="card-top">
+          <span class="badge">{{ project.domain }}</span>
+          <span class="mono status-text">{{ project.status }}</span>
+        </div>
+        <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <p>{{ project.summary }}</p>
+        <div class="card-tags">
+          {% for tag in project.stack %}
+          <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <div class="card-footer">
+          <a href="{{ project.url | relative_url }}" class="link-arrow">Details &rarr;</a>
+          {% if project.repo_url %}
+          <a href="{{ project.repo_url }}" class="mono repo-link" target="_blank" rel="noopener">GitHub &nearr;</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
